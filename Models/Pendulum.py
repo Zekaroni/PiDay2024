@@ -9,4 +9,17 @@ class Pendulum:
         self._angle = math.radians(initial_angle_degrees)
         self._velocity = initial_velocity
         self._start_time = time.time()
-    
+        self._steps[{"angle": self._angle, "velocity": self._velocity}]
+ 
+    def __step(self):
+        total_steps_calculated = len(self._steps)
+        last_step = self._steps[total_steps_calculated - 1]
+
+        # http://star-www.dur.ac.uk/~tt/MSc/Lecture3.pdf
+        new_velocity = last_step["velocity"] - (last_step["angle"] * self._gravity / self._length) * self._dt
+        new_step = {
+            "angle": last_step["angle"] + new_velocity * self._dt,
+            "velocity": new_velocity
+        }
+
+        self._steps.append(new_step)
