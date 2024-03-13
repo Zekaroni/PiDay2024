@@ -1,9 +1,10 @@
 import math
 import time
+from lib.constants import *
 
 class Pendulum:
     def __init__(self, initial_angle_degrees=0, initial_angular_velocity=0, pendulum_length_meters=2, time_step_resolution_seconds=0.01):
-        self._gravity = 9.8 #consider moving gravity out as a constant?
+        self._gravity = GRAVITY
         self._dt = time_step_resolution_seconds
         self._length = pendulum_length_meters
         self._angle = math.radians(initial_angle_degrees)
