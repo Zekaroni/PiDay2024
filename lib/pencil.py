@@ -1,4 +1,5 @@
 import pygame
+from lib.circles import Circle
 
 class Colours:
     # Name :  R   G   B
@@ -14,15 +15,12 @@ class Pencil:
         self._display    = surface
         self._width, self._height = surface.get_size()
 
-    def drawCircle(self, colour: list|tuple, center: list|tuple, radius: int, thickness: int = 0) -> None:
+    def drawCircle(self, circle: Circle) -> None:
         """
         Draws a circle with a border instead of filled in circle
 
         Parameters:
-            colour: list or tuple of RGB
-            center: where the circle's center point is
-            radius: how big the circle is
-            thickness: how thick the line will be, is set to 0 by default which will use self.circle_thickness
+            circle: takes in a circle object to be drawn
         """
 
         # NOTE: I may add some logic to check for a valid thickness, but it may be unnecessary since
@@ -33,15 +31,15 @@ class Pencil:
 
         pygame.draw.circle(
             temp_surface,
-            colour,
-            center,
-            radius
+            circle._colour,
+            circle._center,
+            circle._radius
         )
         pygame.draw.circle(
             temp_surface,
             self.background_colour,
-            center,
-            radius - (thickness if thickness else self.circle_thickness)
+            circle._center,
+            circle._radius - circle._line_thickness
         )
 
         self._display.blit(temp_surface, (0, 0))
