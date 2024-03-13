@@ -37,3 +37,13 @@ class Pendulum:
         }
 
         self._steps.append(new_step)
+
+if __name__ == "__main__":
+    test_pendulum = Pendulum(initial_angle_degrees=60, time_step_resolution_seconds=0.02)
+
+    # print angle and velocity in degrees for 100 steps at 50 steps per second
+    for i in range(100):
+        step = test_pendulum.angle_at_time(i * 0.02)
+        print(f'Angle: {math.degrees(step["angle"])}, Velocity: {math.degrees(step["velocity"])}')
+
+    # consider drawing a graph for a more intuitive representation of model?
