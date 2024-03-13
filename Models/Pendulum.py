@@ -9,7 +9,7 @@ class Pendulum:
         self._angle = math.radians(initial_angle_degrees)
         self._velocity = math.radians(initial_angular_velocity)
         self._start_time = time.time()
-        self._steps[{"angle": self._angle, "velocity": self._velocity}]
+        self._steps = [{"angle": self._angle, "velocity": self._velocity}]
 
     @property
     def time_elapsed(self):
