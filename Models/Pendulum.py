@@ -17,8 +17,10 @@ class Pendulum:
     
     @property
     def angle(self):
-        t = self.time_elapsed
-        step_index = int(t // self._dt)
+        return self.angle_at_time(self.time_elapsed)
+    
+    def angle_at_time(self, seconds):
+        step_index = int(seconds // self._dt)
         while(len(self._steps) - 1 < step_index):
             self.__step()
         return self._steps[step_index]
