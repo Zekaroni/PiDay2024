@@ -17,11 +17,21 @@ class Pendulum:
     
     @property
     def angle(self):
-        return self.angle_at_time(self.time_elapsed)
+        return self.get_angle_at_time(self.time_elapsed)
     
-    def angle_at_time(self, seconds):
+    @property
+    def velocity(self):
+        return self.get_velocity_at_time(self.time_elapsed)
+    
+    def get_angle_at_time(self, seconds):
+        return self.get_state_at_time(seconds)["angle"]
+    
+    def get_velocity_at_time(self, seconds):
+        return self.get_state_at_time(seconds)["velocity"]
+    
+    def get_state_at_time(self, seconds):
         step_index = int(seconds // self._dt)
-        while(len(self._steps) - 1 < step_index):
+        while(len(self._steps) <= step_index):
             self.__step()
         return self._steps[step_index]
 
@@ -43,7 +53,7 @@ if __name__ == "__main__":
 
     # print angle and velocity in degrees for 100 steps at 50 steps per second
     for i in range(100):
-        step = test_pendulum.angle_at_time(i * 0.02)
+        step = test_pendulum.get_state_at_time(i * 0.02)
         print(f'Angle: {math.degrees(step["angle"])}, Velocity: {math.degrees(step["velocity"])}')
 
     # consider drawing a graph for a more intuitive representation of model?
