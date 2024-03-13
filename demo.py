@@ -1,4 +1,5 @@
 import pygame
+from lib.constants import *
 from lib.pencil import Pencil, Colours
 from lib.circles import Circle
 
@@ -14,9 +15,9 @@ gaming = True # hehe gaming
 
 circles = []
 
-circles.append(Circle([width/2, height/2], 20, Colours.RED, 60, 20))
+circles.append(Circle([width/2, height/2], 20, Colours.BLUE, 60, 20))
 circles.append(Circle([width/7, height/5], 300, Colours.GREEN, 60, 20))
-circles.append(Circle([width/3, height/7], 120, Colours.BLUE, 60, 20, 13))
+circles.append(Circle([width/3, height/7], 120, Colours.BLUE, 60, 20))
 
 while gaming:
     for event in pygame.event.get():
