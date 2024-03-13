@@ -1,4 +1,5 @@
 import pygame
+import math
 from lib.circles import Circle
 
 class Colours:
@@ -43,3 +44,19 @@ class Pencil:
         )
 
         self._display.blit(temp_surface, (0, 0))
+        self.drawPendulumLine(circle)
+    
+    def drawPendulumLine(self, circle: Circle) -> None:
+        """
+        Draws a line from pendulum center to intersecting point on the circle
+
+        Parameters:
+            circle: The circle object to draw the line between pendulum and circle
+        """
+        d_length = math.sqrt( math.pow(circle._pendulum_center[0] - circle._center[0], 2) + math.pow(circle._pendulum_center[1] - circle._center[1], 2))
+        point = (
+            circle._center[0] + ( circle._pendulum_center[0] - circle._center[0] ) * circle._radius/d_length,
+            circle._center[1] + ( circle._pendulum_center[1] - circle._center[1] ) * circle._radius/d_length
+        )
+
+        pygame.draw.line(self._display, Colours.RED, circle._pendulum_center, point)
