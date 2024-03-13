@@ -7,7 +7,7 @@ class Pendulum:
         self._dt = time_step_resolution_seconds
         self._length = pendulum_length_meters
         self._angle = math.radians(initial_angle_degrees)
-        self._velocity = initial_angular_velocity
+        self._velocity = math.radians(initial_angular_velocity)
         self._start_time = time.time()
         self._steps[{"angle": self._angle, "velocity": self._velocity}]
 
