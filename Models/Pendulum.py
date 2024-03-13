@@ -10,7 +10,19 @@ class Pendulum:
         self._velocity = initial_velocity
         self._start_time = time.time()
         self._steps[{"angle": self._angle, "velocity": self._velocity}]
- 
+
+    @property
+    def time_elapsed(self):
+        return time.time() - self._start_time
+    
+    @property
+    def angle(self):
+        t = self.time_elapsed
+        step_index = int(t // self._dt)
+        while(len(self._steps) - 1 < step_index):
+            self.__step()
+        return self._steps[step_index]
+
     def __step(self):
         total_steps_calculated = len(self._steps)
         last_step = self._steps[total_steps_calculated - 1]
