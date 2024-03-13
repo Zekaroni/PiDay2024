@@ -1,5 +1,10 @@
-import math
+from Models.Pendulum import Pendulum
 
-# NOTE: I honestly don't know where to go from here, going to sleep
 class Circle:
-    pass
+    def __init__(self, center: list, radius: int, colour: tuple|list, inital_angle: int, initial_velocity: int, line_thickness: int = 5) -> None:
+        self._center = center
+        self._radius = radius
+        self._line_thickness = line_thickness
+        self._pendulem = Pendulum()
+        self._colour   = colour
+        
