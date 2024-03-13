@@ -9,10 +9,10 @@ class Colours:
 
 class Pencil:
     def __init__(self, surface: pygame.Surface, background_colour: tuple):
-        self.display    = surface
-        self.background_colour  = background_colour
-        self.width, self.height = surface.get_size()
         self.circle_thickness = 5
+        self.background_colour  = background_colour
+        self._display    = surface
+        self._width, self._height = surface.get_size()
 
     def drawCircle(self, colour: list|tuple, center: list|tuple, radius: int, thickness: int = 0) -> None:
         """
@@ -28,7 +28,7 @@ class Pencil:
         # NOTE: I may add some logic to check for a valid thickness, but it may be unnecessary since
         # anything using this thickness should be predetermined
 
-        temp_surface = pygame.Surface(self.display.get_size(), pygame.SRCALPHA)
+        temp_surface = pygame.Surface(self._display.get_size(), pygame.SRCALPHA)
         temp_surface.set_colorkey((0, 0, 0, 0))
 
         pygame.draw.circle(
@@ -44,4 +44,4 @@ class Pencil:
             radius - (thickness if thickness else self.circle_thickness)
         )
 
-        self.display.blit(temp_surface, (0, 0))
+        self._display.blit(temp_surface, (0, 0))
