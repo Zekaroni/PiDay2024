@@ -8,13 +8,23 @@ class Circle(Pendulum):
         self._radius = radius
         self._line_thickness = line_thickness
         self._colour   = colour
+        self._center = self._calculate_center()
+
+    @property
+    def _latest_angle(self):
+        return self._steps[len(self._steps) - 1]["angle"]
+
+    def _calculate_center(self):
+        return (
+            self.pendulum_center[0] + self.length * math.sin(self.angle), #x
+            self.pendulum_center[1] + self.length * math.cos(self.angle)  #y
+        )
 
     @property
     def center(self):
-        return [
-            self.length * math.sin(self.angle), #x
-            self.length * math.cos(self.angle)  #y
-        ]
+        if(self._latest_angle == self.angle): return self._center
+        self._center = self._calculate_center()
+        return self._center
     
     @property
     def pendulum_center(self):
