@@ -11,10 +11,11 @@ class Pendulum:
         self._start_time = time.time()
         self._steps = [{"angle": self._angle, "velocity": self._velocity}]
         self._damping_factor = damping_factor
+        self._time = 0
 
     @property
     def time_elapsed(self):
-        return time.time() - self._start_time
+        return self._time
     
     @property
     def length(self):

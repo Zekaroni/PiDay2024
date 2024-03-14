@@ -1,7 +1,6 @@
 import pygame
 import math
 from lib.circles import Circle
-from lib.colours import Colours
 
 class Pencil:
     def __init__(self, surface: pygame.Surface, background_colour: tuple):
@@ -48,9 +47,9 @@ class Pencil:
             circle: The circle object to draw the line between pendulum and circle
         """
         d_length = math.sqrt( math.pow(circle.pendulum_center[0] - circle.center[0], 2) + math.pow(circle.pendulum_center[1] - circle.center[1], 2))
-        point = (
+        intersection = (
             circle.center[0] + ( circle.pendulum_center[0] - circle.center[0] ) * circle.radius/d_length,
             circle.center[1] + ( circle.pendulum_center[1] - circle.center[1] ) * circle.radius/d_length
         )
 
-        pygame.draw.line(self._display, circle.colour, circle.pendulum_center, point)
+        pygame.draw.line(self._display, circle.colour, circle.pendulum_center, intersection)

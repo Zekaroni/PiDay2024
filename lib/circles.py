@@ -19,6 +19,21 @@ class Circle(Pendulum):
             self.pendulum_center[0] + self.length * math.sin(self.angle), #x
             self.pendulum_center[1] + self.length * math.cos(self.angle)  #y
         )
+    
+    def checkForCollision(self, circles: list, collided: list, deadzone: int = 5):
+        circles = list(circles)
+        if self in circles:
+            circles.remove(self)
+            for circle in circles:
+                if not [self, circle] in collided:
+                    distance = ((self._center[0] - circle._center[0])**2 + (self._center[1] - circle._center[1])**2)**0.5
+                    if distance <= self._radius + circle._radius + deadzone:
+                        self_velocity  = self._steps[-1]["velocity"]
+                        self._steps[-1]["velocity"] = circle._steps[-1]["velocity"]
+                        circle._steps[-1]["velocity"] = self_velocity
+                        return [circle, self]
+        return False
+
 
     @property
     def center(self):
