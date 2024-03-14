@@ -1,5 +1,4 @@
 import pygame
-from lib.constants import *
 from lib.pencil import Pencil, Colours
 from lib.circles import Circle
 
