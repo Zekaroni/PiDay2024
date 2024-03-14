@@ -18,7 +18,7 @@ gaming = True # hehe gaming
 circles = []
 
 circles.append(Circle(50,Colours.BLUE, pendulum_position, initial_angle_degrees=40, initial_angular_velocity=20))
-circles.append(Circle(60,Colours.BLUE, pendulum_position, initial_angle_degrees=-20, initial_angular_velocity=200, pendulum_length_pixels=500))
+circles.append(Circle(60,Colours.GREEN, pendulum_position, initial_angle_degrees=-20, initial_angular_velocity=200, pendulum_length_pixels=500))
 
 while gaming:
     for event in pygame.event.get():

@@ -53,4 +53,4 @@ class Pencil:
             circle.center[1] + ( circle.pendulum_center[1] - circle.center[1] ) * circle.radius/d_length
         )
 
-        pygame.draw.line(self._display, Colours.RED, circle.pendulum_center, point)
+        pygame.draw.line(self._display, circle.colour, circle.pendulum_center, point)
