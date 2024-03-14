@@ -32,15 +32,15 @@ class Pencil:
 
         pygame.draw.circle(
             temp_surface,
-            circle._colour,
-            circle._center,
-            circle._radius
+            circle.colour,
+            circle.center,
+            circle.radius
         )
         pygame.draw.circle(
             temp_surface,
             self.background_colour,
-            circle._center,
-            circle._radius - circle._line_thickness
+            circle.center,
+            circle.radius - circle.line_thickness
         )
 
         self._display.blit(temp_surface, (0, 0))
@@ -53,10 +53,10 @@ class Pencil:
         Parameters:
             circle: The circle object to draw the line between pendulum and circle
         """
-        d_length = math.sqrt( math.pow(circle._pendulum_center[0] - circle._center[0], 2) + math.pow(circle._pendulum_center[1] - circle._center[1], 2))
+        d_length = math.sqrt( math.pow(circle.pendulum_center[0] - circle.center[0], 2) + math.pow(circle.pendulum_center[1] - circle.center[1], 2))
         point = (
-            circle._center[0] + ( circle._pendulum_center[0] - circle._center[0] ) * circle._radius/d_length,
-            circle._center[1] + ( circle._pendulum_center[1] - circle._center[1] ) * circle._radius/d_length
+            circle.center[0] + ( circle.pendulum_center[0] - circle.center[0] ) * circle.radius/d_length,
+            circle.center[1] + ( circle.pendulum_center[1] - circle.center[1] ) * circle.radius/d_length
         )
 
-        pygame.draw.line(self._display, Colours.RED, circle._pendulum_center, point)
+        pygame.draw.line(self._display, Colours.RED, circle.pendulum_center, point)
