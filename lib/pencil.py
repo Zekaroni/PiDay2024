@@ -1,13 +1,7 @@
 import pygame
 import math
 from lib.circles import Circle
-
-class Colours:
-    # Name :  R   G   B
-    RED   = (255,  0,  0)
-    GREEN = (  0,255,  0)
-    BLUE  = (  0,  0,255)
-    BLACK = (  0,  0,  0)
+from lib.colours import Colours
 
 class Pencil:
     def __init__(self, surface: pygame.Surface, background_colour: tuple):
