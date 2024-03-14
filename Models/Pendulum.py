@@ -16,6 +16,10 @@ class Pendulum:
         return time.time() - self._start_time
     
     @property
+    def length(self):
+        return self._length
+    
+    @property
     def angle(self):
         return self.get_angle_at_time(self.time_elapsed)
     

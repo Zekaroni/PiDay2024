@@ -1,16 +1,17 @@
+import math
 from Models.Pendulum import Pendulum
 
-class Circle:
-    def __init__(self, center: list, radius: int, colour: tuple|list, angle: int, velocity: int, pendulum_center: tuple|list, line_thickness: int = 5, pendulum_length: int = 2, step_resolution: float = 0.01) -> None:
-        self._center = center
+class Circle(Pendulum):
+    def __init__(self, radius: int, colour: tuple|list, pendulum_center: tuple|list, line_thickness: int = 5, initial_angle_degrees: int = 0, initial_angular_velocity: int = 0, pendulum_length_meters: int = 2, time_step_resolution_seconds: float = 0.01) -> None:
+        super().__init__(initial_angle_degrees, initial_angular_velocity, pendulum_length_meters, time_step_resolution_seconds)
         self._pendulum_center = pendulum_center
         self._radius = radius
         self._line_thickness = line_thickness
-        self._angle = angle
-        self._velocity = velocity
-        self._pendulem = Pendulum(angle, velocity, pendulum_length, step_resolution)
         self._colour   = colour
     
-    def updatePosition(self) -> None:
-        #TODO: Add logic for the movement of the pendulum
-        pass
+    @property
+    def center(self):
+        return [
+            self.length * math.sin(self.angle), #x
+            self.length * math.cos(self.angle)  #y
+        ]
